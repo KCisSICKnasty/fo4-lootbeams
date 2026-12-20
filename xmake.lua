@@ -1,6 +1,6 @@
 includes("lib/commonlibf4")
 set_project("LootBeams")
-set_version("1.0.0")
+set_version("1.0.1")
 set_languages("c++23")
 add_rules("mode.debug", "mode.releasedbg")
 set_defaultmode("releasedbg")

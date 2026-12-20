@@ -1,2 +1,12 @@
-build/
-.vs/
+/build/
+/lib/
+/package/
+/.xmake/
+/.vs/
+/res/meshes/
+/res/materials/
+/res/textures/
+/res/LootBeams.esp
+/LootBeams-*.zip
+__pycache__/
+.ruff_cache/

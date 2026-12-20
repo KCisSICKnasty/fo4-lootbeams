@@ -1,9 +1,9 @@
-# Diagnostic validation
-Do not treat a successful CI build as gameplay verification.
-- Compare stock and modified versions of the same pistol and rifle; use the log to confirm damage/value percentiles and rarity.
-- Compare cosmetic-only and functional attachments; record expected differences in value separately.
-- Verify legendary slot on vanilla and mod-added weapons. Custom scripted effects remain a known unsupported case.
-- Check dropped weapons, enemy death drops, static loose loot, weapon piles, unloaded cells, pickup, save/load, pause and main menu.
-- Check categories for missing or contradictory mod keywords, templates and non-playable base forms.
-- Validate runtime guard before any use of the Address Library.
-- Once rendering exists: record top-down/side views, wall occlusion, depth, frustum and physics movement; test vanilla light budget in cluttered interiors and compare against actual BL2 footage.
+# In-game checks
+
+Use a separate save on Fallout 4 AE 1.11.240.
+
+- Drop, rotate, pick up, and drop a weapon again. Check alignment, color, and light removal.
+- Walk across the draw limit in both directions. Try each detail preset, change the palette, and disable the core.
+- Enter an interior and reload a save. Check for stray beams, duplicate sounds, and lights left behind.
+- Compare the same crowded scene with lights off and on. Set `bDebugLog=1` for task and render timing in `LootBeams.log`. These measurements exclude GPU work.
+- With enemy drops enabled, compare inventory counts, custom names, modifications, and legendary effects before and after pickup. Include identical weapons with different attachments and a quest item.

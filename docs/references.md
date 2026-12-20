@@ -5,5 +5,8 @@
 - https://blstats.com/gbx_forum/t/1172637.html — BL2 rarity colors and expansion-specific tiers. The six-tier palette is an adaptation; special tier stays off by default.
 - Sibling Loot Shine repository: world scanner, handle resolution, ap_Legendary slot lookup, existing point-light experiment. Native adapter written separately; no copied assets.
 
-## Diagnostic limits
-No render nodes, lights, save data, inventory changes or custom offsets. Base-form calibration includes modded forms and is frozen for a session; base distributions can contain non-playable records or duplicate templates and must be refined using a real load-order audit. Functional upgrade proxy uses observed stat changes, not individual OMOD property analysis; ignores cosmetic-only changes but misses utility-only effects. Legendary uses enabled ap_Legendary attachments, not scripted effects on custom slots. Effective damage is a raw component sum, not player-perk DPS. No pickup hook yet: scan snapshots are refreshed every 500 ms and not used for rendering. The diagnostic binary, if built, is only for collecting logs.
+## Rarity scoring
+
+The plugin compares weapon stats within each category using base forms from the active load order. Damage excludes player perks. Stat improvements approximate functional upgrades, so utility-only attachments may have no effect on the score. Legendary detection checks active attachments in the `ap_Legendary` slot. Scripted effects on custom slots may be missed.
+
+The [historical notes](history/) cover earlier prototypes and retired rendering paths.

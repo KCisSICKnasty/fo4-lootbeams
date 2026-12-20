@@ -1,5 +1,9 @@
-# Optional enemy weapon drops (experimental)
-Set `bDropEnemyWeapons=1` in Data/F4SE/Plugins/LootBeams.ini and load a save. Disabled by default. Uses TESDeathEvent, then the original inventory stack through TESObjectREFR::RemoveItem with KDropping and a stack index. No PlaceAtMe, no cloning or separate manual deletion. Legendary and modded weapons use the same path; the engine is responsible for preserving their instance extras. Waits a second for normal death handling; does not recreate weapons already dropped by the game. Hostility is checked at the dying/dead events, so allied kills can qualify, but enemies whose hostility has already reset may be skipped. Quest-protected base forms, bound/embedded weapons and player are excluded. Only loaded nearby actors; max 32 stack attempts per corpse, 2 corpses per scan, pending entries expire after 12 seconds, no uncertain-operation retries. Optional native launch follows a verified base and active OMOD comparison. Unconfirmed drops stop further processing for that corpse. Set iDropImpulse to 0 to disable launches. Does not drop armor or ammo. Existing corpses are not scanned for drops.
+# Enemy weapon drops
 
-## Required gameplay validation
-Compare actual OMODs, custom name and legendary effect before/after, verify inventory count and world count, multiple stacks of identical base, vanilla already-dropped equipped weapons, quest items, companion kills, neutral actors, melee, grenades, rapid deaths, save/load, scripts that award delayed loot, and clipping. Build success is not proof of instance preservation or safe physical placement. Do not enable on a valuable save until tested.
+Enable **Enemy weapon drops** in MCM or set `bDropEnemyWeapons=1` under `[DeathDrops]`. This experimental option changes inventories. Use a separate save.
+
+After a nearby hostile actor dies, the plugin waits one second for normal death handling. It asks the engine to drop eligible weapon stacks still on the body. Armor, ammo, and quest-protected weapons stay on the corpse. Existing corpses are skipped.
+
+The plugin checks the base item, inventory count, and active attachments. A mismatch stops processing that corpse. Custom names and scripted effects still need in-game verification.
+
+Set `iDropImpulse=0` to disable the toss while keeping drops enabled.

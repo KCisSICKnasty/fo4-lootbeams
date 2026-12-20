@@ -1,11 +1,25 @@
-# FO4 Loot Beams 1.0.0
+# Fallout 4 Loot Beams
 
-Rarity beams for Fallout 4 AE 1.11.240 with F4SE and Address Library. Uses the vanilla renderer. The default setup marks world weapons, with optional armor, ammunition and valuable miscellaneous items.
+Color-coded beams mark loose weapons, from common white to legendary orange. Beams follow moving items and taper off at a distance. Optional settings add armor, ammo, valuables, and nearby lights.
 
-[Install, upgrade and configure LOD](docs/INSTALL.md) · [Optional enemy drops](docs/death-drops.md) · [Builds](https://github.com/killeplays-web/fo4-lootbeams/actions/workflows/native.yml)
+**Requires Fallout 4 AE 1.11.240, matching F4SE, and Address Library.** MCM is optional. Uses the vanilla renderer.
 
-The Windows workflow generates the DLL, ESL-flagged ESP, meshes, textures, materials and MCM configuration. Download the LootBeams-AE-1.11.240 artifact from a successful build for the intended commit. The 1.0.0 build is pending gameplay validation.
+## Install
 
-## Tests
+1. Download **LootBeams-AE-1.11.240** from a [successful main build](https://github.com/killeplays-web/fo4-lootbeams/actions/workflows/native.yml?query=branch%3Amain).
+2. Extract the download and install the inner ZIP with your mod manager. Enable `LootBeams.esp`.
+3. Launch through F4SE. Adjust filters, colors, and performance in MCM or the [INI](res/F4SE/Plugins/LootBeams.ini).
 
-Run the portable C++20 suite with CMake and CTest. The native workflow uses pinned CommonLibF4 headers and xmake on Windows. The tests cover scoring, geometry, pose conversion, filtering, launch planning, layer selection and LOD hysteresis. Runtime validation steps are in the installation guide.
+Enemy weapon drops are experimental and off by default. [Setup and upgrades](docs/INSTALL.md) · [Enemy drops](docs/death-drops.md) · [Gameplay checks](docs/test-plan.md)
+
+## Development
+
+The [Windows workflow](.github/workflows/native.yml) builds the DLL with xmake and pinned CommonLibF4, generates the assets, and packages the mod. Run the portable C++20 tests locally with CMake 3.20 or newer.
+
+```sh
+cmake -S . -B build
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
+
+[Technical references](docs/references.md)

@@ -22,7 +22,7 @@
     {
       "id": "iHeightPercent:Main",
       "text": "Beam height (%)",
-      "help": "Relative to v0.1.6. Default 75%.",
+      "help": "Adjust beam height. Default 75%.",
       "type": "slider",
       "valueOptions": {
         "sourceType": "ModSettingInt",
@@ -34,7 +34,7 @@
     {
       "id": "iWidthPercent:Main",
       "text": "Beam width (%)",
-      "help": "Relative to v0.1.6. Default 90%.",
+      "help": "Adjust beam width. Default 90%.",
       "type": "slider",
       "valueOptions": {
         "sourceType": "ModSettingInt",
@@ -46,7 +46,7 @@
     {
       "id": "iCoreOpacity:Main",
       "text": "Core opacity (%)",
-      "help": "Multiplier of original texture opacity (38-46% per card).",
+      "help": "Set to 0 to hide the central beam.",
       "type": "slider",
       "valueOptions": {
         "sourceType": "ModSettingInt",
@@ -58,7 +58,7 @@
     {
       "id": "iGlowOpacity:Main",
       "text": "Outer glow (%)",
-      "help": "Multiplier of original outer glow (5.5-8% per card).",
+      "help": "Set to 0 to hide the soft outer glow.",
       "type": "slider",
       "valueOptions": {
         "sourceType": "ModSettingInt",
@@ -82,7 +82,7 @@
     {
       "id": "bParticles:Main",
       "text": "Particles",
-      "help": "Two optional motes.",
+      "help": "Show two rising sparks near each item.",
       "type": "switcher",
       "valueOptions": {
         "sourceType": "ModSettingBool"
@@ -217,7 +217,7 @@
         {
           "id": "bSmoothFollow:Main",
           "text": "Smooth follow",
-          "help": "Follow weapon physics every render task. Off uses the native position synchronization interval; dimensions still apply.",
+          "help": "Keep beams aligned with moving loot.",
           "type": "switcher",
           "valueOptions": {
             "sourceType": "ModSettingBool"
@@ -226,7 +226,7 @@
         {
           "id": "bLatePlacedSync:Main",
           "text": "Render-synchronized follow (experimental)",
-          "help": "Correct the beam origin using the current weapon mesh at native render preparation. Requires Smooth follow. Restart the game to install or fully remove this hook. Task updates remain available.",
+          "help": "Align beams just before rendering. Requires Smooth follow. Restart the game after changing this setting.",
           "type": "switcher",
           "valueOptions": {
             "sourceType": "ModSettingBool"
@@ -253,8 +253,8 @@
       "content": [
         {
           "id": "bDropEnemyWeapons:DeathDrops",
-          "text": "Enemy weapon drops",
-          "help": "Drops original playable, droppable weapon stacks, including legendary loot from creatures. Filters internal attack weapons. Quest items remain on corpses.",
+          "text": "Enemy weapon drops (experimental)",
+          "help": "Move eligible weapons from defeated enemies into the world. Test on a separate save.",
           "type": "switcher",
           "valueOptions": {
             "sourceType": "ModSettingBool"
@@ -263,7 +263,7 @@
         {
           "id": "iDropImpulse:DeathDrops",
           "text": "Death drop launch force",
-          "help": "Native Havok upward/outward impulse. 0 disables. 8 targets about 1 m/s upward; maximum 20 is bounded to 2.5 m/s velocity change. Complex or unsafe bodies are skipped.",
+          "help": "Adjust how far dropped weapons are tossed. Set to 0 to disable the toss.",
           "type": "slider",
           "valueOptions": {
             "sourceType": "ModSettingInt",
