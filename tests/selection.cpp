@@ -20,16 +20,16 @@ int main() {
     std::vector<Item> best, all;
     // Compare every slot with a full sort at typical and worst-case tracking counts.
     for (unsigned count : {0u, 1u, 32u, 64u, 65u, 4096u}) {
-        best.clear();
+        Ranking ranking(best);
         all.clear();
         for (Key key = 1; key <= count; ++key) {
             Candidate c{key, static_cast<Tier>(random() % 5), float(random() % 1800)};
             Item item{priority(c, 1800, false), key};
-            retainBest(best, item);
+            ranking.add(item);
             all.push_back(item);
             check(best.size() <= maxCandidates);
         }
-        finishRanking(best);
+        ranking.finish();
         std::sort(all.begin(), all.end(), [](auto& a, auto& b) { return a.rank < b.rank; });
         check(best.size() == std::min(count, maxCandidates));
         FrameIndex index{std::span<Item>(best)};

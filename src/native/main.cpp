@@ -117,8 +117,7 @@ void scan(std::chrono::steady_clock::time_point now);
 #include "tracking.inc"
 
 void scan(Clock::time_point now) {
-    snapshot.clear();
-    snapshot.reserve(maxCandidates);
+    Ranking ranking(snapshot);
     auto player = RE::PlayerCharacter::GetSingleton();
     auto here = player ? player->GetParentCell() : nullptr;
     if (!here) {
@@ -162,10 +161,10 @@ void scan(Clock::time_point now) {
             soundDrop(obj, p);
         }
         auto rank = priority({key, rating->tier, dist}, visual::range, false);
-        retainBest(snapshot, Snapshot{handle, rank, *rating, dist, form, dropped});
+        ranking.add(Snapshot{handle, rank, *rating, dist, form, dropped});
         ++count;
     }
-    finishRanking(snapshot);
+    ranking.finish();
     if (!visual::debugLog) {
         return;
     }

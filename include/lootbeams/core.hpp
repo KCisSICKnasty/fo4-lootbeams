@@ -139,20 +139,38 @@ inline Priority priority(const Candidate& item, float maxDistance, bool light) {
             item.key};
 }
 
-// Each tracked form has one handle. Keep the worst retained entry at the heap root.
-template <class T> void retainBest(std::vector<T>& heap, T entry) {
-    auto better = [](const T& a, const T& b) { return a.rank < b.rank; };
-    if (heap.size() == maxCandidates) {
-        if (!better(entry, heap.front())) {
+// Small scans only need a sort. Build a heap if a 65th candidate arrives.
+template <class T> class Ranking {
+    std::vector<T>& items;
+    bool heapified = false;
+    static constexpr auto better = [](const T& a, const T& b) { return a.rank < b.rank; };
+
+  public:
+    explicit Ranking(std::vector<T>& output) : items(output) {
+        items.clear();
+        items.reserve(maxCandidates);
+    }
+    void add(T entry) {
+        if (items.size() < maxCandidates) {
+            items.push_back(std::move(entry));
             return;
         }
-        std::pop_heap(heap.begin(), heap.end(), better);
-        heap.pop_back();
+        if (!heapified) {
+            std::make_heap(items.begin(), items.end(), better);
+            heapified = true;
+        }
+        if (better(entry, items.front())) {
+            std::pop_heap(items.begin(), items.end(), better);
+            items.back() = std::move(entry);
+            std::push_heap(items.begin(), items.end(), better);
+        }
     }
-    heap.push_back(std::move(entry));
-    std::push_heap(heap.begin(), heap.end(), better);
-}
-template <class T> void finishRanking(std::vector<T>& heap) {
-    std::sort_heap(heap.begin(), heap.end(), [](const T& a, const T& b) { return a.rank < b.rank; });
-}
+    void finish() {
+        if (heapified) {
+            std::sort_heap(items.begin(), items.end(), better);
+        } else {
+            std::sort(items.begin(), items.end(), better);
+        }
+    }
+};
 } // namespace lootbeams
