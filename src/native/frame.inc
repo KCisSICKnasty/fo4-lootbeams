@@ -214,7 +214,7 @@ void updateLights(std::span<Sample> samples, const FrameIndex& index, Camera& ca
             }
             slot = &*nextFree++;
         }
-        float strength = distanceFade(s.distance, limit * .60f, limit);
+        float strength = distanceFade(s.distance, limit * .76f, limit);
         if (dropPulse) {
             strength *= 1.f + .20f * lod::pulse(s.age);
         }

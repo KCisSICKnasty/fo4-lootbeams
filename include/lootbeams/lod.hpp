@@ -29,8 +29,8 @@ inline bool visible(Level level, unsigned layer, bool particles, bool core, bool
 inline unsigned interval(Level level) {
     return level == Level::full ? 0 : level == Level::medium ? 66 : 160;
 }
-inline float lightRange(float range, int preset) {
-    return std::min(range, preset == 2 ? 600.f : 850.f);
+inline float lightRange(float range, int /*preset*/) {
+    return range;
 }
 // Keep a nonzero transform at the edge so the engine can invert it.
 inline float beamScale(float distance, float range, float visibleSeconds) {
